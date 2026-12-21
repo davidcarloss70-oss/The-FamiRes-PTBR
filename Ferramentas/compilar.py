@@ -148,6 +148,73 @@ for j,c in enumerate('RESTAURANTE DA FAMILIA'):
   for x,on in enumerate(row):
    if on:pixel(92+j*6+x,124+y,255)
 for x,y in [(202,123),(203,122)]:pixel(x,y,255)
+# Teclado e painéis da versão SuperLite
+keyboard=bytearray(w)
+for j,line in enumerate(['ABCDEFGHIJKLM','NOPQRSTUVWXYZ','','0123456789','','-!?+()/']):
+ for i in range(14):
+  c=line[i:i+1]
+  b=chr(ord(c)+0xfee0).encode('cp932') if c else b'\x81\x50'
+  kpos=28*j+2*i
+  keyboard[kpos:kpos+2]=b
+for j in range(6,10):keyboard[28*j:28*j+28]=b'\x81\x50'*14
+vram=bytearray(get('/DATA/TIM/VRAM_01.TIM'))
+def panel(x,y,width,height,text,fg=15,bg=0,scale=1):
+ assert len(text)*6*scale<=width+1,text
+ for dy in range(height):
+  for dx in range(width):
+   col=dx-(width-len(text)*6*scale)//2
+   row=dy-(height-12*scale)//2
+   color=bg
+   if 0<=col<6*scale*len(text) and 0<=row<12*scale:
+    c=text[col//(6*scale)]
+    if tile(c)[row//scale][col//scale%6]:color=fg
+   p=20+(y+dy)*1408+(x+dx)//2
+   shift=((x+dx)%2)*4
+   vram[p]=(vram[p]&~(15<<shift))|(color<<shift)
+for j,c in enumerate('AMD..Y'):
+ panel(512+12*j,12,12,12,c)
+panel(584,12,24,12,'CX')
+panel(608,12,36,12,'AREA')
+panel(259,25,44,10,'PONTOS',0,3)
+panel(259,36,55,11,'PROGRESSO',0,3)
+panel(369,25,8,8,'J',8)
+panel(369,33,8,8,'O',8)
+panel(369,41,8,8,'C',8)
+panel(448,0,32,12,'GER.',1,2)
+panel(448,12,32,12,'CHEF',1,2)
+for j,label in enumerate(['RIVAL VENDEU','100 MIL','GUIOZAS']):
+ panel(256,192+j*21,128,21,label,14,0,1)
+panel(384,192,128,42,'FALENCIA',15,0,2)
+panel(384,234,128,22,'CARREGANDO',15,0,2)
+
+for key,v in json.loads((r/'Textos/cartao.json').read_text('utf8')).items():
+ i=int(key)
+ end=save.index(0,i)
+ assert (i==10636 or save[i-1]==0) and len(encode(v))<=end-i,(i,v)
+ save[i:end]=encode(v).ljust(end-i,b'\0')
+# Exibe o valor decimal inteiro no painel, sem dividir em grupos de quatro.
+assert exe[438624:438628]==bytes.fromhex('0900222a')
+struct.pack_into('<7I',exe,438624,0xa3a00040,0xa3a00050,0x27a40060,0x0c000000+0xf2b80//4,0x02002821,0x08000000+0xe9378//4,0)
+# Símbolo do iene
+panel(572,12,12,12,'Y')
+for dy in (18,20):
+ for dx in range(575,580):
+  vram[20+dy*1408+dx//2]|=15<<(4*(dx%2))
+
+# Terreno e cartão. Reserva só o sufixo " Y" e insere-o uma vez.
+assert exe[0x9db84:0x9db86]=='円'.encode('cp932')
+exe[0x9db84:0x9db86]=b' Y'
+struct.pack_into('<I',exe,50436,0x24020002)
+struct.pack_into('<I',exe,50524,0x01401021)
+
+for j,label in enumerate(['RAPIDO','NORMAL','LENTO','PARAR']):
+ panel(448,48+12*j,64,12,label)
+panel(624,0,72,12,'VISAO')
+panel(656,12,40,12,'PONTOS')
+for y,words in [(114,['Edu','Saude','Foco','Fama','Carga','Limpa','Vigor','Mem.','Lava']),
+                (154,['Edu','Forca','Limpa','Vigor','Mem.','Lava','Saude','Foco','Atend'])]:
+ for j,label in enumerate(words):
+  panel([260,310,360][j%3],y+12*(j//3),30,12,label,14)
 F={};B={};T={}
 for i in range(256):
  j=(i<<1)^(0x11d if i&128 else 0)
@@ -181,7 +248,7 @@ tmp=dest.with_suffix('.tmp')
 shutil.copyfile(src,tmp)
 changes=[]
 with tmp.open('r+b') as f:
- for key,out in [('/DATA/DATS/STR_RES.DAT',out),('/SL_MAIN.EXE',exe),('/SAVELOAD.BIN',save),('/DATA/TIM/TITLE.TIM',title),('/DATA/TIM/FONT6X12.TIM',font),('/DATA/TIM/PUSH.TIM',push),('/DATA/TIM/LOADING.TIM',loading)]:
+ for key,out in [('/DATA/DATS/STR_RES.DAT',out),('/SL_MAIN.EXE',exe),('/DATA/DATS/WORDCODE.TBL',keyboard),('/DATA/TIM/VRAM_01.TIM',vram),('/SAVELOAD.BIN',save),('/DATA/TIM/TITLE.TIM',title),('/DATA/TIM/FONT6X12.TIM',font),('/DATA/TIM/PUSH.TIM',push),('/DATA/TIM/LOADING.TIM',loading)]:
   l,n=files[key]
   for i in range(0,n,2048):
    pos=(l+i//2048)*2352
