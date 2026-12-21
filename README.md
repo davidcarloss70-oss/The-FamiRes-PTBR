@@ -28,7 +28,11 @@ No PCSX ReARMed, o teste do cenário 1 incluiu escolha do terreno, planta padrã
 
 ![Gravação](Testes/salvo.png) ![Leitura](Testes/partida.png)
 
-Os sete vídeos foram conferidos acionando as rotinas e selecionando os filmes diretamente na memória do emulador. Essas alterações de teste não fazem parte do patch. Os textos dos vídeos ainda estão em japonês. Segue o sentido das mensagens finais.
+Os sete vídeos foram conferidos acionando as rotinas e selecionando os filmes diretamente na memória do emulador. Essas alterações de teste não fazem parte do patch. A mensagem final de cada vídeo recebeu uma faixa em português durante 106 quadros, num total de 742 quadros. A faixa mantém o áudio original. A animação anterior, a marca e trechos de transição podem conter japonês.
+
+![Vitória](Testes/vitoria3.png) ![Derrota](Testes/derrota2.png)
+
+As mensagens finais correspondem aos seguintes resultados.
 
 - Cenário 1 — A sede do governo chegou à cidade!
 - Cenário 2 — Você pagou 10 bilhões de ienes em impostos!
@@ -37,10 +41,18 @@ Os sete vídeos foram conferidos acionando as rotinas e selecionando os filmes d
 - Cenário 5 — A Academia Gastronômica foi concluída!
 - Derrotas — Você faliu ou o rival vendeu 100 mil porções de guioza.
 
-Ainda falta confirmar os requisitos de vitória em campanhas completas, eventos raros e o encaixe de todos os painéis. Há japonês no clima, em nomes próprios e em partes dos gráficos. A versão segue em revisão.
+Ainda falta confirmar os requisitos de vitória em campanhas completas, eventos raros e o encaixe de todos os painéis. Os oito indicadores de clima foram adaptados para o espaço de quatro letras. Há japonês em nomes próprios, nas abas adicionais do teclado e em partes dos gráficos. A versão segue em revisão.
+
+## Editor de tradução
+
+Mantenha [TheFamiResTradutor.exe](TheFamiResTradutor.exe) na raiz do projeto junto às pastas Ferramentas e Textos. No Windows, abra o programa, selecione a categoria e busque um número ou uma palavra. A busca ignora acentos. O painel superior mostra a versão salva e o inferior permite editá-la.
+
+O editor reúne 2.131 entradas em cinco categorias, incluindo 33 rótulos gráficos e as sete mensagens finais. A edição de gráficos é textual. Preserve os marcadores de formatação. Use Ctrl+S para salvar. O arquivo anterior fica em Edicoes/Backups. Para restaurá-lo, feche o programa e copie a versão desejada para Textos com o nome original.
+
+Feche o emulador e use **Gerar ROM e patch** com o BIN original e o CUE em ROM. A geração atualiza Edicoes e Patches. Consulte Edicoes/resultado.txt em caso de erro. O limite em caracteres não garante o encaixe visual.
 
 ## Recompilar
 
-Com Python 3.11, coloque apenas o BIN original e o CUE correspondente em ROM. Execute `python Ferramentas/compilar.py` na raiz. O compilador cria Edicoes e Patches, recalcula a correção de erros dos setores modificados e confere a reconstrução do BIN pelo patch. Feche o jogo antes de gerar. O BIN traduzido desta revisão tem SHA-256 `ee199f4b912a22288ddec79127952b77974260a2d941654967a4798b1991ce3c`.
+Para usar os fontes no Windows, instale Python 3.11, Pillow 13 e a fonte Arial Bold. Abra o editor com `python Ferramentas/editor.py`. Para compilar pela linha de comando, coloque apenas o BIN original e o CUE correspondente em ROM. Execute `python Ferramentas/compilar.py` na raiz. O compilador cria Edicoes e Patches, recalcula a correção de erros dos setores modificados e confere a reconstrução do BIN pelo patch. Feche o jogo antes de gerar. O BIN traduzido desta revisão tem SHA-256 `c363ac9dd2caa881407625fcfa99d16f53fa4e8dedca4b5942122d1f22c65023`.
 
 Textos/ptbr.json usa índices da tabela STR_RES.DAT. Textos/interface.json usa posições no executável. Preserve os marcadores de formatação e teste as linhas editadas no emulador.

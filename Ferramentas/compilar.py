@@ -158,7 +158,10 @@ for j,line in enumerate(['ABCDEFGHIJKLM','NOPQRSTUVWXYZ','','0123456789','','-!?
   keyboard[kpos:kpos+2]=b
 for j in range(6,10):keyboard[28*j:28*j+28]=b'\x81\x50'*14
 vram=bytearray(get('/DATA/TIM/VRAM_01.TIM'))
+graficos=json.loads((r/'Textos/graficos.json').read_text('utf8'))
 def panel(x,y,width,height,text,fg=15,bg=0,scale=1):
+ text=graficos.get(text,text)
+ text=encode(text).decode('ascii')
  assert len(text)*6*scale<=width+1,text
  for dy in range(height):
   for dx in range(width):
@@ -215,6 +218,9 @@ for y,words in [(114,['Edu','Saude','Foco','Fama','Carga','Limpa','Vigor','Mem.'
                 (154,['Edu','Forca','Limpa','Vigor','Mem.','Lava','Saude','Foco','Atend'])]:
  for j,label in enumerate(words):
   panel([260,310,360][j%3],y+12*(j//3),30,12,label,14)
+for j,c in enumerate(['Sol','Bom','Nuv.','Chuv','Temp','Neve','Ne+','Tuf.']):
+ panel(2792,116+j*12,24,12,c)
+panel(108,218,124,24,'APURANDO',1,14,2)
 F={};B={};T={}
 for i in range(256):
  j=(i<<1)^(0x11d if i&128 else 0)
@@ -262,12 +268,18 @@ with tmp.open('r+b') as f:
     f.write(fix(sec))
     changes.append(pos)
   assert get(key)==out
+ from video import video
+ for sector,data in video(f,r,files):
+  pos=sector*2352
+  f.seek(pos)
+  f.write(fix(data))
+  changes.append(pos)
 tmp.replace(dest)
 dest.with_suffix('.cue').write_text(src.with_suffix('.cue').read_text().replace(src.name,dest.name),'ascii')
 
 ppf=bytearray(b'PPF30'+bytes([2])+b'The FamiRes PT-BR SLPM-87253'.ljust(50)+bytes(4))
 with src.open('rb') as base,dest.open('rb') as edited:
- for pos in changes:
+ for pos in sorted(changes):
   base.seek(pos)
   edited.seek(pos)
   old=base.read(2352)
