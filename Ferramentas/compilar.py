@@ -197,6 +197,12 @@ for key,v in json.loads((r/'Textos/cartao.json').read_text('utf8')).items():
  end=save.index(0,i)
  assert (i==10636 or save[i-1]==0) and len(encode(v))<=end-i,(i,v)
  save[i:end]=encode(v).ljust(end-i,b'\0')
+# Título do cartão de memória: o BIOS só aceita Shift-JIS de largura inteira.
+end=save.index(0,12660)
+b='ＦａｍｉＲｅｓ「%s」%d／%d／%d－%d'
+b=b.encode('cp932')
+assert len(b)<=end-12660
+save[12660:end]=b.ljust(end-12660,b'\0')
 # Exibe o valor decimal inteiro no painel, sem dividir em grupos de quatro.
 assert exe[438624:438628]==bytes.fromhex('0900222a')
 struct.pack_into('<7I',exe,438624,0xa3a00040,0xa3a00050,0x27a40060,0x0c000000+0xf2b80//4,0x02002821,0x08000000+0xe9378//4,0)
