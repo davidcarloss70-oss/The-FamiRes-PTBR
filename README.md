@@ -12,7 +12,7 @@ Tradução em desenvolvimento para PlayStation, edição japonesa SuperLite 1500
 
 ## Cobertura
 
-A tabela principal tem 1.869 registros editados entre 2.079. Há também 198 entradas em Textos/interface.json e 24 mensagens em Textos/cartao.json. A contagem inclui repetições e não mede a porcentagem do jogo traduzida. Foram adaptados os nomes e descrições dos pratos, cenários, eventos, estabelecimentos, equipamentos, perfis, opções e mensagens de gestão. Algumas descrições foram resumidas.
+A tabela principal tem 2.017 registros editados entre 2.079. Há também 204 entradas em Textos/interface.json e 24 mensagens em Textos/cartao.json. A contagem inclui repetições e não mede a porcentagem do jogo traduzida. Foram adaptados os nomes e descrições dos pratos, cenários, eventos, estabelecimentos, equipamentos, perfis, opções e mensagens de gestão. Algumas descrições foram resumidas.
 
 A edição inclui fonte latina acentuada, letreiro inicial, chamada de início e tela de carregamento. As dicas têm fundo opaco e ficam acima da barra financeira.
 
@@ -41,18 +41,22 @@ As mensagens finais correspondem aos seguintes resultados.
 - Cenário 5 — A Academia Gastronômica foi concluída!
 - Derrotas — Você faliu ou o rival vendeu 100 mil porções de guioza.
 
-Ainda falta confirmar os requisitos de vitória em campanhas completas, eventos raros e o encaixe de todos os painéis. Os oito indicadores de clima foram adaptados para o espaço de quatro letras. Há japonês em nomes próprios, nas abas adicionais do teclado e em partes dos gráficos. A versão segue em revisão.
+Ainda falta confirmar os requisitos de vitória em campanhas completas, eventos raros e o encaixe de todos os painéis. Os oito indicadores de clima foram adaptados para o espaço de quatro letras. Há japonês nas abas adicionais do teclado e em partes dos gráficos. A versão segue em revisão.
 
 ## Editor de tradução
 
 Mantenha [TheFamiResTradutor.exe](TheFamiResTradutor.exe) na raiz do projeto junto às pastas Ferramentas e Textos. No Windows, abra o programa, selecione a categoria e busque um número ou uma palavra. A busca ignora acentos. O painel superior mostra a versão salva e o inferior permite editá-la.
 
-O editor reúne 2.131 entradas em cinco categorias, incluindo 33 rótulos gráficos e as sete mensagens finais. A edição de gráficos é textual. Preserve os marcadores de formatação. Use Ctrl+S para salvar. O arquivo anterior fica em Edicoes/Backups. Para restaurá-lo, feche o programa e copie a versão desejada para Textos com o nome original.
+O editor reúne 2.285 entradas em cinco categorias, incluindo 33 rótulos gráficos e as sete mensagens finais. A edição de gráficos é textual. Preserve os marcadores de formatação. Use Ctrl+S para salvar. O arquivo anterior fica em Edicoes/Backups. Para restaurá-lo, feche o programa e copie a versão desejada para Textos com o nome original.
 
 Feche o emulador e use **Gerar ROM e patch** com o BIN original e o CUE em ROM. A geração atualiza Edicoes e Patches. Consulte Edicoes/resultado.txt em caso de erro. O limite em caracteres não garante o encaixe visual.
 
 ## Recompilar
 
-Para usar os fontes no Windows, instale Python 3.11, Pillow 13 e a fonte Arial Bold. Abra o editor com `python Ferramentas/editor.py`. Para compilar pela linha de comando, coloque apenas o BIN original e o CUE correspondente em ROM. Execute `python Ferramentas/compilar.py` na raiz. O compilador cria Edicoes e Patches, recalcula a correção de erros dos setores modificados e confere a reconstrução do BIN pelo patch. Feche o jogo antes de gerar. O BIN traduzido desta revisão tem SHA-256 `c363ac9dd2caa881407625fcfa99d16f53fa4e8dedca4b5942122d1f22c65023`.
+Para usar os fontes no Windows, instale Python 3.11, Pillow 13 e a fonte Arial Bold. Abra o editor com `python Ferramentas/editor.py`. Para compilar pela linha de comando, coloque apenas o BIN original e o CUE correspondente em ROM. Execute `python Ferramentas/compilar.py` na raiz. O compilador cria Edicoes e Patches, recalcula a correção de erros dos setores modificados e confere a reconstrução do BIN pelo patch. Feche o jogo antes de gerar. O BIN traduzido desta revisão tem SHA-256 `b4dd7691bc327e533064f4f8bd3af363da04088252af369a289971ea31280700`.
 
 Textos/ptbr.json usa índices da tabela STR_RES.DAT. Textos/interface.json usa posições no executável. Preserve os marcadores de formatação e teste as linhas editadas no emulador.
+
+Os [anúncios](Testes/anuncios.png) exibem custos mensais em ienes. A letra k indica mil e mi indica milhão. A [lista de funcionários](Testes/idades.png) exibe a idade em anos.
+
+Os 148 funcionários foram romanizados com A a Z. Leituras sem indicação fonética são estimativas. O jogo mostrou instabilidade com nomes completos longos. Nos registros 300 a 447, preserve o espaço final e use até 12 posições no total. O prenome pode aparecer abreviado.

@@ -78,8 +78,10 @@ for i,(key,p) in enumerate(rows):
  if str(i) in pt:
   value=encode(pt[str(i)])
   assert re.findall(rb'%[-0-9]*l?[ds]',value)==re.findall(rb'%[-0-9]*l?[ds]',data),i
+  if 300<=i<=447 and (len(value)>12 or not re.fullmatch(rb'[A-Za-z ]+',value)):
+   raise ValueError(f'Nome {i}: use até 12 letras latinas e espaços, contando o espaço final.')
   if i==1428:value+=b' = Apagar'
-  elif b'\xff' in data and i not in (*range(141,265),*range(295,300),1461,1464,1468,1470,1471,1472,1473,1490,1492,1493,1494,1529):raise ValueError(i)
+  elif b'\xff' in data and i not in (*range(141,265),*range(295,300),377,401,1461,1464,1468,1470,1471,1472,1473,1490,1492,1493,1494,1529):raise ValueError(i)
   data=b'\xf0'+value
  struct.pack_into('<I',out,12+i*8,seen.get(data,len(out)))
  if data in seen:continue
